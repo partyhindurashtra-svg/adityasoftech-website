@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdityaSoftech – AI & Tech Consulting</title>
+  <meta name="description" content="AdityaSoftech is an AI-driven technology consulting firm helping enterprises navigate digital transformation, intelligent automation, and next-gen IT strategy." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Design Tokens ──────────────────────────────────────────── */
+    :root {
+      --navy:    #0a1628;
+      --blue:    #1668c4;   /* brand blue   */
+      --blue-dk: #0f4d96;
+      --green:   #2fa84f;   /* brand green  */
+      --magenta: #ec1e79;   /* brand pink   */
+      --orange:  #f15a22;   /* brand orange */
+      --cyan:    #ec1e79;   /* accent alias → magenta */
+      --violet:  #f15a22;   /* accent alias → orange  */
+      --slate:   #64748b;
+      --light:   #f8fafc;
+      --border:  #e2e8f0;
+      --radius:  12px;
+      --shadow:  0 4px 24px rgba(10,22,40,.10);
+      --shadow-lg: 0 16px 48px rgba(10,22,40,.16);
+    }
+
+    /* ── Utility ────────────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+    .tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--slate);
+      max-width: 640px;
+      margin-top: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all .2s ease;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1649c0; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,86,219,.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── Nav ────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    /* ── Logo (original artwork) ────────────────────────────────── */
+    .logo-img {
+      height: 52px;
+      width: auto;
+      display: block;
+      transition: transform .35s ease;
+    }
+    .logo:hover .logo-img { transform: scale(1.04); }
+    /* The footer sits on dark navy. The logo's white background is shown
+       on a clean white tile so it looks intentional — not a cut-out box. */
+    .footer-logo .logo-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.28);
+    }
+    .footer-logo .logo-chip img {
+      height: 58px;
+      width: auto;
+      display: block;
+    }
+
+    /* ── Particle canvas ────────────────────────────────────────── */
+    #particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-size: .88rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color .15s, background .15s;
+    }
+    .nav-links a:hover { color: var(--blue); background: #eff6ff; }
+    .nav-cta { margin-left: 12px; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy); border-radius: 2px;
+      transition: all .25s;
+    }
+    .hamburger span + span { margin-top: 5px; }
+
+    /* ── Hero ───────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      background: var(--navy);
+      overflow: hidden;
+      padding: 110px 0 100px;
+      color: #fff;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(26,86,219,.28) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(6,182,212,.15) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+    .hero .hero-stats { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--cyan);
+      border-radius: 2px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.13;
+      letter-spacing: -.02em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #46c264 0%, #38a6e8 35%, var(--magenta) 70%, var(--orange) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: hueShift 8s ease-in-out infinite alternate;
+    }
+    @keyframes hueShift { to { background-position: 100% center; } }
+    .hero p {
+      font-size: 1.15rem;
+      color: #94a3b8;
+      max-width: 580px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-hero-primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 0 0 0 rgba(26,86,219,.5);
+    }
+    .btn-hero-primary:hover { background: #1649c0; box-shadow: 0 0 0 8px rgba(26,86,219,0); transform: translateY(-2px); }
+    .btn-hero-ghost {
+      background: rgba(255,255,255,.07);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .btn-hero-ghost:hover { background: rgba(255,255,255,.13); }
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+    .stat-num span { color: var(--cyan); }
+    .stat-label { font-size: .82rem; color: #64748b; margin-top: 4px; }
+
+    /* ── Marquee / Clients ──────────────────────────────────────── */
+    .clients {
+      background: var(--light);
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .clients-label {
+      text-align: center;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 56px;
+      animation: marquee 28s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .client-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #94a3b8;
+      letter-spacing: .04em;
+      flex-shrink: 0;
+      transition: color .2s;
+    }
+    .client-logo:hover { color: var(--blue); }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── Services ───────────────────────────────────────────────── */
+    .services {
+      padding: 96px 0;
+      background: #fff;
+    }
+    .services-header { margin-bottom: 56px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: all .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--violet));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: transparent; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .service-card p { font-size: .9rem; color: var(--slate); line-height: 1.7; }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      margin-top: 16px;
+      transition: gap .2s;
+    }
+    .service-link:hover { gap: 8px; }
+    /* icon bg colors */
+    .ic-1 { background: #eff6ff; }
+    .ic-2 { background: #f0fdf4; }
+    .ic-3 { background: #fdf4ff; }
+    .ic-4 { background: #fff7ed; }
+    .ic-5 { background: #f0f9ff; }
+    .ic-6 { background: #fef9c3; }
+
+    /* ── Why Us ──────────────────────────────────────────────────── */
+    .why {
+      background: var(--navy);
+      color: #fff;
+      padding: 96px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .why::before {
+      content: '';
+      position: absolute;
+      right: -200px; top: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,.18) 0%, transparent 70%);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-left .section-title { color: #fff; }
+    .why-left .section-sub { color: #94a3b8; }
+    .why-points { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+    .why-point {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .why-check {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(6,182,212,.15);
+      border: 1px solid rgba(6,182,212,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      color: var(--cyan);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .why-point-text h4 {
+      font-weight: 600;
+      font-size: .95rem;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+    .why-point-text p { font-size: .85rem; color: #64748b; line-height: 1.6; }
+    .why-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .why-metric {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      transition: border-color .2s;
+    }
+    .why-metric:hover { border-color: rgba(6,182,212,.3); }
+    .why-metric-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+    .why-metric-num span { color: var(--cyan); }
+    .why-metric-label { font-size: .8rem; color: #64748b; margin-top: 8px; line-height: 1.4; }
+
+    /* ── Industries ─────────────────────────────────────────────── */
+    .industries {
+      padding: 96px 0;
+      background: var(--light);
+    }
+    .industries-header { margin-bottom: 52px; }
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .industry-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: default;
+      transition: all .2s;
+    }
+    .industry-card:hover { border-color: var(--blue); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .industry-card:hover .ind-icon { color: var(--blue); }
+    .ind-icon { font-size: 2rem; margin-bottom: 12px; display: block; transition: color .2s; }
+    .industry-card h4 {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* ── Technologies ───────────────────────────────────────────── */
+    .technologies {
+      padding: 96px 0;
+      background: #fff;
+    }
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 40px;
+    }
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 500;
+      color: #334155;
+      background: #fff;
+      transition: all .2s;
+    }
+    .tech-pill:hover { border-color: var(--blue); color: var(--blue); background: #eff6ff; }
+    .tech-pill .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+    .dot-blue { background: var(--blue); }
+    .dot-cyan { background: var(--cyan); }
+    .dot-violet { background: var(--violet); }
+    .dot-green { background: #22c55e; }
+    .dot-orange { background: #f97316; }
+
+    /* ── Process ────────────────────────────────────────────────── */
+    .process {
+      padding: 96px 0;
+      background: var(--light);
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0;
+      margin-top: 56px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--violet));
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .step h4 {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .step p { font-size: .82rem; color: var(--slate); line-height: 1.6; }
+
+    /* ── Leadership ─────────────────────────────────────────────── */
+    .leadership {
+      padding: 96px 0;
+      background: #fff;
+    }
+    .leader-card {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 60px;
+      align-items: start;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 48px;
+    }
+    .leader-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 380px;
+      justify-content: center;
+    }
+    .leader-avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+      border: 4px solid rgba(255,255,255,.15);
+    }
+    .leader-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .leader-role {
+      font-size: .8rem;
+      color: var(--cyan);
+      font-weight: 500;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .leader-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .badge {
+      font-size: .68rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      color: #cbd5e1;
+      letter-spacing: .04em;
+    }
+    .leader-info {
+      padding: 48px 48px 48px 0;
+    }
+    .leader-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .leader-info p {
+      font-size: .93rem;
+      color: var(--slate);
+      line-height: 1.75;
+      margin-bottom: 12px;
+    }
+    .leader-stats {
+      display: flex;
+      gap: 32px;
+      margin: 28px 0;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .l-stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .l-stat-label { font-size: .78rem; color: var(--slate); }
+    .leader-creds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .cred-chip {
+      font-size: .78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* ── CTA Banner ─────────────────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
+      padding: 80px 0;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .cta-banner h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .cta-banner p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.8);
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--blue);
+      position: relative;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn-ghost-white {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.4);
+      position: relative;
+    }
+    .btn-ghost-white:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+
+    /* ── Contact ────────────────────────────────────────────────── */
+    .contact {
+      padding: 96px 0;
+      background: var(--light);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 48px;
+    }
+    .contact-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text strong {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--slate);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .contact-item-text a,
+    .contact-item-text span {
+      font-size: .9rem;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .contact-item-text a:hover { color: var(--blue); }
+    .form {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .form h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+      letter-spacing: .03em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .9rem;
+      color: var(--navy);
+      font-family: 'Inter', sans-serif;
+      transition: border-color .15s;
+      background: #fff;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,86,219,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; justify-content: center; margin-top: 4px; }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 64px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-brand p {
+      font-size: .88rem;
+      color: #64748b;
+      margin-top: 14px;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+    .footer-col h5 {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li + li { margin-top: 10px; }
+    .footer-col ul li a {
+      font-size: .88rem;
+      color: #64748b;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .footer-col ul li a:hover { color: #e2e8f0; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: .82rem; color: #475569; }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #94a3b8;
+      font-size: .9rem;
+      transition: all .2s;
+    }
+    .social-link:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    /* ── Mobile Responsive ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; flex-direction: column; }
+      .why-grid { grid-template-columns: 1fr; gap: 48px; }
+      .why-right { grid-template-columns: 1fr 1fr; }
+      .leader-card { grid-template-columns: 1fr; }
+      .leader-visual { min-height: auto; padding: 40px; }
+      .leader-info { padding: 32px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+      .process-steps::before { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 72px 0 64px; }
+      .hero-stats { gap: 28px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .services { padding: 64px 0; }
+      .why { padding: 64px 0; }
+      .leadership { padding: 64px 0; }
+    }
+
+    /* ── Scroll Animation ───────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ════════════════════════════════════════════════════════ -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="AdityaSoftech home">
+      <img src="logo.jpg" alt="AdityaSoftech" class="logo-img" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav-cta">Get in Touch</a>
+    <button class="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ HERO ═══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <canvas id="particles"></canvas>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">AI-First Technology Consulting</div>
+      <h1>
+        Transform Your Enterprise<br/>
+        with <em>Intelligent Technology</em>
+      </h1>
+      <p>
+        AdityaSoftech bridges the gap between cutting-edge AI innovation and real-world business value — delivering strategy, implementation, and managed services for the modern enterprise.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-hero-primary">Explore Services &rarr;</a>
+        <a href="#contact" class="btn btn-hero-ghost">Talk to an Expert</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">32<span>+</span></div>
+        <div class="stat-label">Years Combined Expertise</div>
+      </div>
+      <div>
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Enterprise Clients Served</div>
+      </div>
+      <div>
+        <div class="stat-num">200<span>+</span></div>
+        <div class="stat-label">Research Publications</div>
+      </div>
+      <div>
+        <div class="stat-num">8<span>+</span></div>
+        <div class="stat-label">Industry Verticals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CLIENTS MARQUEE ════════════════════════════════════════════ -->
+<section class="clients">
+  <div class="clients-label">Trusted Across Industries</div>
+  <div style="overflow:hidden;">
+    <div class="marquee-track">
+      <span class="client-logo">Manufacturing</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Healthcare</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">BFSI</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Retail &amp; E-Commerce</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">EdTech</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Government &amp; PSU</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Logistics</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Real Estate</span>
+      <span class="client-logo">·</span>
+      <!-- duplicate for seamless loop -->
+      <span class="client-logo">Manufacturing</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Healthcare</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">BFSI</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Retail &amp; E-Commerce</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">EdTech</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Government &amp; PSU</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Logistics</span>
+      <span class="client-logo">·</span>
+      <span class="client-logo">Real Estate</span>
+      <span class="client-logo">·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ═══════════════════════════════════════════════════ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header fade-up">
+      <div class="tag">What We Do</div>
+      <h2 class="section-title">End-to-End Technology Services</h2>
+      <p class="section-sub">
+        From AI strategy to full-scale digital transformation, we deliver consulting and implementation services that create measurable business outcomes.
+      </p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card fade-up">
+        <div class="service-icon ic-1">🤖</div>
+        <h3>AI &amp; Machine Learning Consulting</h3>
+        <p>Design and deploy AI-driven solutions — from predictive analytics and NLP to computer vision and generative AI — tailored to your business context.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon ic-2">🔄</div>
+        <h3>Digital Transformation Strategy</h3>
+        <p>Build a future-ready digital roadmap. We assess your current landscape, identify gaps, and architect a transformation journey that minimises disruption.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon ic-3">☁️</div>
+        <h3>Cloud Architecture &amp; Migration</h3>
+        <p>Modernise infrastructure with AWS, Azure, or GCP. We handle cloud assessment, workload migration, cost optimisation, and cloud-native development.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon ic-4">📊</div>
+        <h3>Data Engineering &amp; Analytics</h3>
+        <p>Unlock the power of your data. We build robust data pipelines, warehouses, and analytics platforms that turn raw data into strategic advantage.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon ic-5">🔐</div>
+        <h3>Cybersecurity &amp; Risk Management</h3>
+        <p>Protect your digital assets with a zero-trust security posture. Our experts perform audits, threat modelling, compliance consulting, and SOC setup.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon ic-6">⚡</div>
+        <h3>Intelligent Process Automation</h3>
+        <p>Combine RPA, AI, and workflow tools to automate repetitive processes, reduce operational costs, and free your teams for higher-value work.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══════════════════════════════════════════════════════ -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-left fade-up">
+        <div class="tag" style="background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.25);color:var(--cyan);">Why AdityaSoftech</div>
+        <h2 class="section-title">Research-Led, Results-Driven Consulting</h2>
+        <p class="section-sub">We combine decades of academic research and real-world enterprise experience to deliver consulting that goes beyond buzzwords.</p>
+        <div class="why-points">
+          <div class="why-point">
+            <div class="why-check">✓</div>
+            <div class="why-point-text">
+              <h4>Deep Domain Expertise</h4>
+              <p>Leadership with 32+ years in technology, academia, and enterprise consulting across India and globally.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-check">✓</div>
+            <div class="why-point-text">
+              <h4>AI-First Approach</h4>
+              <p>Every solution we design considers AI augmentation from the ground up, not as an afterthought.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-check">✓</div>
+            <div class="why-point-text">
+              <h4>Vendor-Neutral Advisory</h4>
+              <p>We recommend what genuinely fits your needs — no vendor lock-in, no hidden agendas.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-check">✓</div>
+            <div class="why-point-text">
+              <h4>End-to-End Delivery</h4>
+              <p>From strategy workshops to production deployment, we stay with you through the full journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-right fade-up">
+        <div class="why-metric">
+          <div class="why-metric-num">32<span>+</span></div>
+          <div class="why-metric-label">Years of Combined Tech &amp; Industry Expertise</div>
+        </div>
+        <div class="why-metric">
+          <div class="why-metric-num">200<span>+</span></div>
+          <div class="why-metric-label">Research Papers &amp; Publications</div>
+        </div>
+        <div class="why-metric">
+          <div class="why-metric-num">8</div>
+          <div class="why-metric-label">Published Books on Technology &amp; Management</div>
+        </div>
+        <div class="why-metric">
+          <div class="why-metric-num">100<span>+</span></div>
+          <div class="why-metric-label">Conferences &amp; Global Tech Forums</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INDUSTRIES ═════════════════════════════════════════════════ -->
+<section class="industries" id="industries">
+  <div class="container">
+    <div class="industries-header fade-up">
+      <div class="tag">Industries We Serve</div>
+      <h2 class="section-title">Deep Vertical Expertise</h2>
+      <p class="section-sub">Our consultants bring cross-industry knowledge that lets us apply proven solutions from one domain to unlock value in another.</p>
+    </div>
+    <div class="industry-grid fade-up">
+      <div class="industry-card">
+        <span class="ind-icon">🏥</span>
+        <h4>Healthcare &amp; Life Sciences</h4>
+      </div>
+      <div class="industry-card">
+        <span class="ind-icon">🏦</span>
+        <h4>Banking &amp; Financial Services</h4>
+      </div>
+      <div class="industry-card">
+        <span class="ind-icon">🏭</span>
+        <h4>Manufacturing</h4>
+      </div>
+      <div class="industry-card">
+        <span class="ind-icon">🛒</span>
+        <h4>Retail &amp; E-Commerce</h4>
+      </div>
+      <div class="industry-card">
+        <span class="ind-icon">🎓</span>
+        <h4>Education &amp; EdTech</h4>
+      </div>
+      <div class="industry-card">
+        <span class="ind-icon">🏛️</span>
+        <h4>Government &amp; Public Sector</h4>
+      </div>
+      <div class="industry-card">
+        <span class="ind-icon">🚚</span>
+        <h4>Logistics &amp; Supply Chain</h4>
+      </div>
+      <div class="industry-card">
+        <span class="ind-icon">📡</span>
+        <h4>Telecom &amp; Media</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TECHNOLOGIES ════════════════════════════════════════════════ -->
+<section class="technologies" id="technologies">
+  <div class="container">
+    <div class="fade-up">
+      <div class="tag">Tech Stack</div>
+      <h2 class="section-title">Technologies We Work With</h2>
+      <p class="section-sub">We stay technology-agnostic and pick the right tools for the job — backed by hands-on expertise across leading platforms.</p>
+    </div>
+    <div class="tech-grid fade-up">
+      <!-- AI / ML -->
+      <span class="tech-pill"><span class="dot dot-blue"></span>OpenAI / ChatGPT</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>Google Gemini</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>LangChain &amp; RAG</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>TensorFlow</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>PyTorch</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>Hugging Face</span>
+      <!-- Cloud -->
+      <span class="tech-pill"><span class="dot dot-cyan"></span>AWS</span>
+      <span class="tech-pill"><span class="dot dot-cyan"></span>Microsoft Azure</span>
+      <span class="tech-pill"><span class="dot dot-cyan"></span>Google Cloud</span>
+      <span class="tech-pill"><span class="dot dot-cyan"></span>Kubernetes</span>
+      <span class="tech-pill"><span class="dot dot-cyan"></span>Docker</span>
+      <!-- Data -->
+      <span class="tech-pill"><span class="dot dot-violet"></span>Apache Spark</span>
+      <span class="tech-pill"><span class="dot dot-violet"></span>Snowflake</span>
+      <span class="tech-pill"><span class="dot dot-violet"></span>Power BI</span>
+      <span class="tech-pill"><span class="dot dot-violet"></span>Tableau</span>
+      <span class="tech-pill"><span class="dot dot-violet"></span>dbt</span>
+      <!-- Dev -->
+      <span class="tech-pill"><span class="dot dot-green"></span>Python</span>
+      <span class="tech-pill"><span class="dot dot-green"></span>Java / Spring</span>
+      <span class="tech-pill"><span class="dot dot-green"></span>Node.js</span>
+      <span class="tech-pill"><span class="dot dot-green"></span>React</span>
+      <!-- Automation -->
+      <span class="tech-pill"><span class="dot dot-orange"></span>UiPath RPA</span>
+      <span class="tech-pill"><span class="dot dot-orange"></span>Microsoft Power Automate</span>
+      <span class="tech-pill"><span class="dot dot-orange"></span>SAP</span>
+      <span class="tech-pill"><span class="dot dot-orange"></span>Salesforce</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ════════════════════════════════════════════════════ -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto;">
+      <div class="tag">How We Work</div>
+      <h2 class="section-title">Our Engagement Model</h2>
+      <p class="section-sub" style="margin:12px auto 0;">A structured, collaborative approach that gets you from challenge to solution — fast.</p>
+    </div>
+    <div class="process-steps fade-up">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Discovery</h4>
+        <p>Deep-dive workshops to understand your business goals, pain points, and technology landscape.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Strategy</h4>
+        <p>Architect a tailored technology roadmap with clear KPIs, timelines, and investment cases.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Prototype</h4>
+        <p>Build rapid prototypes or POCs to validate assumptions before full-scale commitment.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Implement</h4>
+        <p>Agile delivery with continuous stakeholder alignment and transparent progress tracking.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <h4>Scale &amp; Optimise</h4>
+        <p>Ongoing support, monitoring, and continuous improvement to maximise ROI over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LEADERSHIP ══════════════════════════════════════════════════ -->
+<section class="leadership" id="leadership">
+  <div class="container">
+    <div class="fade-up">
+      <div class="tag">Leadership</div>
+      <h2 class="section-title">Guided by Expertise</h2>
+      <p class="section-sub">Our leadership brings a rare combination of academic rigor and enterprise pragmatism to every engagement.</p>
+    </div>
+    <div class="leader-card fade-up">
+      <div class="leader-visual">
+        <div class="leader-avatar">KK</div>
+        <div class="leader-name">Prof. (Dr.) K.K. Saini</div>
+        <div class="leader-role">Founder &amp; CEO</div>
+        <div class="leader-badges">
+          <span class="badge">FIETE</span>
+          <span class="badge">IEEE (USA)</span>
+          <span class="badge">IIM Bangalore</span>
+          <span class="badge">MIE(I)</span>
+          <span class="badge">OSA (USA)</span>
+          <span class="badge">WAIRCO (UK)</span>
+        </div>
+      </div>
+      <div class="leader-info">
+        <h3>A Visionary at the Intersection of Technology &amp; Strategy</h3>
+        <p>
+          Prof. (Dr.) K.K. Saini is a multi-disciplinary technologist, educator, and strategist with over three decades of experience spanning electronics engineering, information technology, and management. He holds two PhDs — one in Engineering and one in Management — along with an MBA from the USA and prestigious certifications from IIM Bangalore.
+        </p>
+        <p>
+          As Director of Dronacharya Group of Institutions (Delhi-NCR), he has shaped thousands of technology professionals and led research that bridges academia with industry. His 200+ published research papers and 8 books reflect a commitment to advancing knowledge in AI, emerging technologies, and digital leadership.
+        </p>
+        <p>
+          At AdityaSoftech, Dr. Saini brings this unique synthesis of research depth and business acumen to help enterprises navigate the complexities of AI adoption, digital transformation, and technology-driven growth.
+        </p>
+        <div class="leader-stats">
+          <div>
+            <div class="l-stat-num">32+</div>
+            <div class="l-stat-label">Years Experience</div>
+          </div>
+          <div>
+            <div class="l-stat-num">200+</div>
+            <div class="l-stat-label">Research Papers</div>
+          </div>
+          <div>
+            <div class="l-stat-num">8</div>
+            <div class="l-stat-label">Published Books</div>
+          </div>
+          <div>
+            <div class="l-stat-num">100+</div>
+            <div class="l-stat-label">Conferences</div>
+          </div>
+        </div>
+        <div class="leader-creds">
+          <span class="cred-chip">BE Electronics &amp; Communication</span>
+          <span class="cred-chip">M.Tech Electronics</span>
+          <span class="cred-chip">PhD Engineering</span>
+          <span class="cred-chip">MBA (USA)</span>
+          <span class="cred-chip">PhD Management</span>
+          <span class="cred-chip">IIM Bangalore – Marketing</span>
+          <span class="cred-chip">PGDCA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ═════════════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Ready to Accelerate Your Digital Future?</h2>
+    <p>Let's explore how AdityaSoftech can help you harness AI and emerging technology to outpace the competition.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="#contact" class="btn btn-white">Schedule a Free Consultation</a>
+      <a href="#services" class="btn btn-ghost-white">Explore Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ════════════════════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="fade-up">
+      <div class="tag">Get In Touch</div>
+      <h2 class="section-title">Start Your Transformation Today</h2>
+      <p class="section-sub">Tell us about your challenge. Our team will get back to you within one business day.</p>
+    </div>
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <a href="mailto:info@adityasoftech.com">info@adityasoftech.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Phone</strong>
+            <a href="tel:+919910380102">+91 99103 80102</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Location</strong>
+            <span>Delhi-NCR, India</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text">
+            <strong>Business Hours</strong>
+            <span>Mon – Sat, 9:00 AM – 6:00 PM IST</span>
+          </div>
+        </div>
+
+        <div style="margin-top:36px;">
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:#0a1628;margin-bottom:16px;">Our Consulting Focus Areas</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="cred-chip">AI Strategy</span>
+            <span class="cred-chip">ML Implementation</span>
+            <span class="cred-chip">Cloud Migration</span>
+            <span class="cred-chip">Data Analytics</span>
+            <span class="cred-chip">Digital Transformation</span>
+            <span class="cred-chip">Process Automation</span>
+            <span class="cred-chip">Cybersecurity</span>
+            <span class="cred-chip">IT Governance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Rajesh" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Kumar" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Work Email</label>
+          <input type="email" placeholder="rajesh@company.com" />
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Your Company Name" />
+        </div>
+        <div class="form-group">
+          <label>Service Interest</label>
+          <select>
+            <option value="" disabled selected>Select a service...</option>
+            <option>AI &amp; Machine Learning Consulting</option>
+            <option>Digital Transformation Strategy</option>
+            <option>Cloud Architecture &amp; Migration</option>
+            <option>Data Engineering &amp; Analytics</option>
+            <option>Cybersecurity &amp; Risk Management</option>
+            <option>Intelligent Process Automation</option>
+            <option>Other / General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell us about your challenge</label>
+          <textarea placeholder="Briefly describe what you're looking to achieve or the problem you're facing..."></textarea>
+        </div>
+        <button class="btn btn-primary form-submit" onclick="handleSubmit(event)">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo footer-logo">
+          <span class="logo-chip"><img src="logo.jpg" alt="AdityaSoftech" /></span>
+        </a>
+        <p>Empowering enterprises across India and beyond to lead with intelligent technology, data-driven strategy, and AI-first solutions.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">AI &amp; ML Consulting</a></li>
+          <li><a href="#services">Digital Transformation</a></li>
+          <li><a href="#services">Cloud Migration</a></li>
+          <li><a href="#services">Data Analytics</a></li>
+          <li><a href="#services">Cybersecurity</a></li>
+          <li><a href="#services">Process Automation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#process">How We Work</a></li>
+          <li><a href="#contact">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:info@adityasoftech.com">info@adityasoftech.com</a></li>
+          <li><a href="tel:+919910380102">+91 99103 80102</a></li>
+          <li><a href="#">Delhi-NCR, India</a></li>
+          <li><a href="https://www.drkksaini.com/" target="_blank" rel="noopener">CEO Profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 AdityaSoftech. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="LinkedIn">in</a>
+        <a href="#" class="social-link" title="Twitter">𝕏</a>
+        <a href="#" class="social-link" title="Email">@</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ══ Physics Particle Field ═══════════════════════════════════════
+     Constellation particles with velocity, edge-bounce, distance-based
+     linking, and cursor repulsion (mouse acts as a physics force field). */
+  (function () {
+    const canvas = document.getElementById('particles');
+    if (!canvas) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = canvas.getContext('2d');
+    const hero = canvas.closest('.hero');
+
+    const COLORS = ['#46c264', '#38a6e8', '#ec1e79', '#f15a22', '#ffffff'];
+    let particles = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const mouse = { x: -9999, y: -9999, active: false };
+    const LINK_DIST = 130;     // px to draw a link
+    const MOUSE_RADIUS = 150;  // cursor force field radius
+
+    function size() {
+      const r = hero.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+    }
+
+    function seed() {
+      const count = Math.min(110, Math.floor((W * H) / 12000));
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 1,
+          c: COLORS[(Math.random() * COLORS.length) | 0]
+        });
+      }
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, W, H);
+
+      for (const p of particles) {
+        // cursor repulsion — particles are pushed away from the pointer
+        if (mouse.active) {
+          const dx = p.x - mouse.x, dy = p.y - mouse.y;
+          const d = Math.hypot(dx, dy);
+          if (d < MOUSE_RADIUS && d > 0) {
+            const force = (MOUSE_RADIUS - d) / MOUSE_RADIUS;
+            p.vx += (dx / d) * force * 0.6;
+            p.vy += (dy / d) * force * 0.6;
+          }
+        }
+        // damping so pushes settle back to a calm drift
+        p.vx *= 0.985; p.vy *= 0.985;
+        // keep a minimum drift so the field never freezes
+        const sp = Math.hypot(p.vx, p.vy);
+        if (sp < 0.12) { p.vx += (Math.random() - 0.5) * 0.05; p.vy += (Math.random() - 0.5) * 0.05; }
+
+        p.x += p.vx; p.y += p.vy;
+
+        // bounce off edges
+        if (p.x < 0) { p.x = 0; p.vx *= -1; }
+        else if (p.x > W) { p.x = W; p.vx *= -1; }
+        if (p.y < 0) { p.y = 0; p.vy *= -1; }
+        else if (p.y > H) { p.y = H; p.vy *= -1; }
+      }
+
+      // links between nearby particles
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d = Math.hypot(dx, dy);
+          if (d < LINK_DIST) {
+            ctx.globalAlpha = (1 - d / LINK_DIST) * 0.5;
+            ctx.strokeStyle = a.c;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        // link to cursor
+        if (mouse.active) {
+          const dx = a.x - mouse.x, dy = a.y - mouse.y;
+          const d = Math.hypot(dx, dy);
+          if (d < MOUSE_RADIUS) {
+            ctx.globalAlpha = (1 - d / MOUSE_RADIUS) * 0.7;
+            ctx.strokeStyle = '#9fd0ff';
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+        }
+      }
+
+      // particle dots
+      ctx.globalAlpha = 1;
+      for (const p of particles) {
+        ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      raf = requestAnimationFrame(step);
+    }
+
+    let raf = null;
+    function start() { if (!raf && !reduce) raf = requestAnimationFrame(step); }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    // pointer drives the force field (relative to the hero box)
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      mouse.active = true;
+    });
+    hero.addEventListener('pointerleave', () => { mouse.active = false; mouse.x = mouse.y = -9999; });
+
+    // pause when the hero scrolls out of view (saves CPU)
+    new IntersectionObserver((ents) => {
+      ents.forEach(en => en.isIntersecting ? start() : stop());
+    }, { threshold: 0 }).observe(hero);
+
+    window.addEventListener('resize', size);
+    size();
+    if (reduce) { step(); stop(); } else start();
+  })();
+
+  /* Scroll animations */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* Hamburger (basic toggle) */
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '68px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = '#fff';
+    navLinks.style.padding = '16px 24px 24px';
+    navLinks.style.borderBottom = '1px solid #e2e8f0';
+    navLinks.style.zIndex = '99';
+  });
+
+  /* Close mobile nav on link click */
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.style.display = 'none';
+    });
+  });
+
+  /* Form submit feedback */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#16a34a';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+    }, 3500);
+  }
+
+  /* Active nav highlight on scroll */
+  const sections = document.querySelectorAll('section[id]');
+  const navAs = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navAs.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--blue)' : '';
+      a.style.background = a.getAttribute('href') === '#' + current ? '#eff6ff' : '';
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
